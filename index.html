@@ -118,6 +118,7 @@
 .sp:hover,.sp:focus-visible{transform:rotate(var(--r,0deg)) translateY(-12px);outline:none}
 .sp.out{transform:translateY(-34px);filter:brightness(.82)}
 :root{--ink:#202128;--soft:#535462;--mono:"JetBrains Mono",monospace;--sans:Manrope,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--ease:cubic-bezier(.2,.8,.2,1);color:var(--ink);font:16px var(--sans);background:#dfdfe1}
+#room{background:#f3effd}.room-bg:not([style]){visibility:hidden}
 *{box-sizing:border-box}body{margin:0}button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer}button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #3446bb;outline-offset:3px}.symbols{position:absolute;width:0;height:0;overflow:hidden}.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65;vertical-align:middle;flex:none}
 #room{height:100svh;min-height:480px;position:relative;overflow:hidden;isolation:isolate}.room-bg{position:absolute;max-width:none;display:block;user-select:none;pointer-events:none}#wall{position:absolute;container-type:inline-size}header{position:absolute;top:4%;left:3%;right:3%;display:flex;align-items:center;justify-content:space-between;gap:10px}.brand,.tools,.actions,.dhead{display:flex;align-items:center}.brand{gap:10px}.logo{width:39px;height:39px;display:grid;place-items:center;border-radius:50%;color:#e9e5d9;background:#25272a}.logo svg{width:29px;height:29px;stroke-width:1.3}h1{font-size:20px;line-height:1.2;margin:0;font-weight:750}.brand small,.tools time,.caption small,.liner>small,.dhead small,.kicker,.sno{font:500 10px/1.4 var(--mono);letter-spacing:0}.brand small{color:#585a66}.tools{gap:5px}.tools time{margin-right:8px;font-size:12px;color:#484855}.tools button,.dhead button,#mark{height:38px;width:38px;display:grid;place-items:center;border-radius:50%}.tools button:hover,.dhead button:hover,#mark:hover{background:#08091c12}
 #cats{position:absolute;top:17%;left:3%;right:3%;display:flex;flex-wrap:wrap;justify-content:center;gap:5px}#cats button{display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 9px;border:1px solid #9898a5;border-radius:2px;font-size:12px;line-height:1.1;white-space:nowrap}#cats button[aria-pressed=true]{background:#23252a;border-color:#23252a;color:white}#cats sup{font:10px var(--mono);opacity:.82}
@@ -290,7 +291,10 @@ function fit(){
  // Anchor the ledge to the lower edge of the viewport; only a sliver of the foreground remains.
  const base=Math.min(h*.90,h-dock.offsetHeight-10),oy=base-670*s;
  dock.style.top=base+'px';
- Object.assign($('.room-bg').style,{left:ox+'px',top:oy+'px',width:1600*sx+'px',height:893*s+'px'});
+ // In the 1600 x 893 scene, y=66 is clear wall and y=670 is the ledge.
+ // Keep the ledge pinned while cropping the ceiling past the first device pixel.
+ const bgScaleY=Math.max(s,(base+1)/(670-66));
+ Object.assign($('.room-bg').style,{left:ox+'px',top:(base-670*bgScaleY)+'px',width:1600*sx+'px',height:893*bgScaleY+'px'});
  const l=Math.max(compact?10:16,ox+240*sx),r=Math.min(w-(compact?10:16),ox+1264*sx),top=Math.max(9,oy+66*s);
  const rect=(el,x,y,width,height)=>Object.assign(el.style,{left:x+'px',top:y+'px',width:width+'px',height:height+'px'});
  const width=r-l,copyH=h<=650?40:54;card=Math.round(Math.min(width<575?154:216,Math.max(92,(width<575?125:156)*s),width*.405)*(h<=600?.8:1));viewport=width;pitch=Math.max(card+Math.max(14,card*.12),width/Math.max(2,list.length-1));
