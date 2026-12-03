@@ -256,8 +256,10 @@ dialog{color:#25252a;background:#fcfcf9;border:1px solid #86858b;padding:0;width
 #record #back{min-height:40px}
 #jumpAccess{display:inline-flex;align-items:center;gap:6px;color:#53505b;font:500 13px var(--sans);min-height:40px;padding:6px 0}
 #jumpAccess .ic{width:14px;height:14px}#jumpAccess:hover{text-decoration:underline;text-underline-offset:4px}
-#record .reading{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);column-gap:clamp(32px,7%,80px);row-gap:30px;align-content:start;padding-block:24px 28px;scroll-padding:16px}
-.guide-main,.guide-notes,.titleline>div{min-width:0}.guide-main{display:grid;align-content:start;gap:28px}
+#record .reading{display:grid;grid-template-columns:minmax(0,1fr);row-gap:30px;align-content:start;padding-block:24px 28px;scroll-padding:16px}
+.guide-overview,.guide-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,6%,68px);align-items:start}
+.guide-overview>*,.guide-tools>*,.titleline>div{min-width:0}
+.guide-tools{border-top:1px solid #59546230;padding-top:26px}
 #record .identity{grid-column:1/-1}
 #record .titleline{align-items:center;gap:12px;margin:0}
 #record #miniCover{width:40px;border-bottom-width:4px}
@@ -267,21 +269,20 @@ dialog{color:#25252a;background:#fcfcf9;border:1px solid #86858b;padding:0;width
 #record #copyName code{font-size:11px}
 #record .copymsg{position:static}
 #record .abilities{margin:0}
-#record .abilities h3{font-size:19px;font-weight:650;line-height:1.4;margin:0}
+#record .abilities h3,.delivery h3{font-size:19px;font-weight:650;line-height:1.4;margin:0;color:#33313c}
 #record #intro{margin:12px 0 0;font-weight:450;font-size:18px;line-height:1.6;color:#33313c}
 #record .abilities ol{display:grid;gap:12px;margin-top:16px}
 #record .abilities li{grid-template-columns:22px minmax(0,1fr);font-size:16px;line-height:1.65;padding:0;border:0}
-.delivery h3{font-size:15px;line-height:1.5;font-weight:600;margin:0;color:#494550}
-#outputs{font-size:15px;line-height:1.7;margin:8px 0 0;color:#4c4955}
+#outputs{font-size:18px;font-weight:450;line-height:1.6;margin:12px 0 0;color:#33313c}
 #preparation{border:0;margin:10px 0 0;padding:0}
 #preparation summary{font-size:13px;line-height:1.6;color:#68636e;cursor:pointer;min-height:30px;padding:4px 0}
 .handoff{margin:10px 0 0;display:grid;gap:18px}
 .handoff>div{display:grid;grid-template-columns:5em minmax(0,1fr);gap:8px}
 .handoff dt{font-size:13px;line-height:1.6;font-weight:500;color:#68636e}
 .handoff dd{margin:0;font-size:14px;line-height:1.7;color:#4c4955;overflow-wrap:anywhere}
-#record .example{position:relative;grid-column:auto;display:block;background:transparent;color:#4c4955;border:1px solid #59546230;border-radius:4px;margin:0;padding:12px 17px 16px}
-#record .sample-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-#record .example h3{margin:0;color:#53505b;font-size:13px;font-weight:550}
+#record .example{position:relative;grid-column:auto;display:block;background:transparent;color:#4c4955;border:0;border-radius:0;margin:0;padding:0}
+#record .sample-head,.operation-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px}
+#record .example h3,.acquire h3{margin:0;color:#494550;font-size:15px;font-weight:600;line-height:1.5}
 #record #copyExample{display:inline-flex;align-items:center;gap:6px;min-height:32px;background:transparent;color:#53505b;border:0;border-radius:4px;padding:4px 6px;font:500 12px var(--sans)}
 #copyExample .ic{width:13px;height:13px}
 #record #copyExample:hover{background:#2928300a}
@@ -289,28 +290,28 @@ dialog{color:#25252a;background:#fcfcf9;border:1px solid #86858b;padding:0;width
 #record .example blockquote{margin:8px 0 0;max-width:42em;font-size:14px;line-height:1.75;color:#4c4955;font-weight:400;overflow-wrap:anywhere}
 #exampleStatus,#linkStatus{font-size:12px;line-height:1.5;color:#48544c}
 #exampleStatus:empty,#linkStatus:empty{display:none}
-.guide-notes{border:0;padding:0;align-self:start}
 .acquire{margin:0;border:0;padding:0}
-.acquire h3{margin:0;font-size:17px;line-height:1.5;font-weight:600;color:#33313c}
-.acquire p{margin:12px 0 18px;font-size:14px;line-height:1.7;color:#68636e;overflow-wrap:anywhere}
-.source-actions,#upstreamLinks{display:grid;gap:10px}
+.acquire p{margin:12px 0 0;font-size:12px;line-height:1.7;color:#68636e;overflow-wrap:anywhere}
+#upstreamLinks{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px}
 #upstreamLinks:empty{display:none}
-.reference-actions{display:flex;flex-wrap:wrap;gap:10px}
-.source-actions a,.source-actions button,#record #detail{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;max-width:100%;border:1px solid #59546247;border-radius:4px;background:transparent;color:#494550;font:500 13px/1.5 var(--sans);padding:8px 10px;text-decoration:none;overflow-wrap:anywhere}
-.source-actions a:hover,.source-actions button:hover,#record #detail:hover{color:#25222d;border-color:#59546280;background:#29283006;text-decoration:none}
-.source-actions .ic{width:15px;height:15px;flex:none}
-#record #detail{border-color:#59546280;font-weight:600;justify-self:stretch}
+.reference-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.reference-actions a,.reference-actions button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;max-width:100%;border:1px solid #59546270;border-radius:4px;background:transparent;color:#33313c;font:600 14px/1.5 var(--sans);padding:10px 16px;text-decoration:none}
+.reference-actions a:hover,.reference-actions button:hover{border-color:#595462b0;background:#29283006;text-decoration:none}
+.reference-actions .ic{width:16px;height:16px;flex:none}
+#record #detail,#upstreamLinks a{display:inline-flex;align-items:center;gap:5px;min-height:32px;border:0;background:transparent;border-radius:0;color:#68636e;font:400 12px/1.5 var(--sans);padding:5px 0;text-decoration:underline;text-decoration-color:#68636e60;text-underline-offset:4px}
+#record #detail:hover,#upstreamLinks a:hover{color:#33313c;text-decoration-color:currentColor}
+#upstreamLinks .ic{width:13px;height:13px}
 .reference-actions>*{flex:1 1 126px}
 #linkStatus{display:block;margin-top:8px}
 #room.opened #ledge .sp[aria-current=page]{transform:translateY(-9px);box-shadow:inset 0 -3px currentColor}
 @container(max-width:720px){
- #record .sheet{padding-bottom:5px}#record .reading{display:block;padding-block:14px 24px}
+ #record .sheet{padding-bottom:5px}#record .reading{row-gap:26px;padding-block:14px 24px}
  #record #title{font-size:22px}#record #miniCover{width:36px}#record .titleline{gap:10px}
- .guide-main{gap:24px;margin-top:28px}
- #record .abilities h3{font-size:18px}#record #intro{font-size:17px;margin-top:10px}
+ .guide-overview,.guide-tools{grid-template-columns:minmax(0,1fr);row-gap:26px}
+ #record .abilities h3,.delivery h3{font-size:18px}#record #intro,#outputs{font-size:17px;margin-top:10px}
  #record .abilities li{font-size:15px}
- #record .example{padding:10px 14px 14px}#record .example blockquote{font-size:14px}
- .guide-notes{margin-top:32px;border:0;padding:0}
+ #record .example blockquote{font-size:14px}
+ .guide-tools{padding-top:22px}
 }
 @media(max-height:520px){#record .sheet{padding-block:2px}#record .reading{padding-block:10px}#record .sheetnav{padding:0}}
 </style></head>
@@ -323,10 +324,10 @@ dialog{color:#25252a;background:#fcfcf9;border:1px solid #86858b;padding:0;width
 </section><article id="record" aria-labelledby="title" hidden><div class="sheet">
 <div class="sheetnav"><button id="back" aria-label="返回技能墙"><i data-i="ArrowLeft"></i> 返回技能墙</button><button id="jumpAccess">获取与引用 <i data-i="ArrowUpRight"></i></button></div>
 <div class="reading"><div class="identity"><div class="titleline"><span id="miniCover" aria-hidden="true"></span><div><h2 id="title" tabindex="-1"></h2><div class="skillid"><button id="copyName" title="复制技能名" aria-label="复制技能名"><code id="rawName"></code><i data-i="Copy"></i></button><span class="copymsg" role="status"></span></div></div></div></div>
-<div class="guide-main"><section class="abilities" aria-labelledby="coreTitle"><h3 id="coreTitle">核心能力</h3><p id="intro"></p><ol id="core"></ol><button id="modules" hidden></button></section>
+<div class="guide-overview"><section class="abilities" aria-labelledby="coreTitle"><h3 id="coreTitle">核心能力</h3><p id="intro"></p><ol id="core"></ol><button id="modules" hidden></button></section>
 <section class="delivery" aria-labelledby="deliveryTitle"><h3 id="deliveryTitle">交付内容</h3><p id="outputs"></p><details id="preparation"><summary>准备材料与验收要点</summary><dl class="handoff"><div><dt>准备材料</dt><dd id="inputs"></dd></div><div><dt>验收要点</dt><dd id="review"></dd></div></dl></details></section>
-<section class="example"><div class="sample-head"><h3>使用示例</h3><button id="copyExample" type="button" title="复制使用示例" aria-label="复制使用示例"><i data-i="Copy"></i><span>复制示例</span></button></div><blockquote id="exampleText"></blockquote><span id="exampleStatus" role="status"></span></section></div>
-<aside class="guide-notes" aria-labelledby="accessTitle"><section class="acquire"><h3 id="accessTitle" tabindex="-1">原文与来源</h3><p id="sourceHint"></p><div class="source-actions"><button id="detail"><i data-i="BookOpen"></i> 查看原文与来源</button><div id="upstreamLinks"></div><div class="reference-actions"><a id="permalink" target="_blank" rel="noopener"><i data-i="ArrowUpRight"></i> 打开引用链接</a><button id="copyLink" title="复制此技能的公网引用链接"><i data-i="Copy"></i> 复制引用链接</button></div></div><span id="linkStatus" role="status"></span></section></aside></div>
+</div><div class="guide-tools"><section class="example" aria-labelledby="exampleTitle"><div class="sample-head"><h3 id="exampleTitle">使用案例</h3><button id="copyExample" type="button" title="复制使用案例" aria-label="复制使用案例"><i data-i="Copy"></i><span>复制案例</span></button></div><blockquote id="exampleText"></blockquote><span id="exampleStatus" role="status"></span></section>
+<section class="acquire" aria-labelledby="accessTitle"><div class="operation-head"><h3 id="accessTitle" tabindex="-1">操作</h3><button id="detail" aria-haspopup="dialog">查看原文与来源</button></div><div class="reference-actions"><a id="permalink" target="_blank" rel="noopener noreferrer"><i data-i="ArrowUpRight"></i> 打开链接</a><button id="copyLink" title="复制技能名称、简介、详情链接和来源"><i data-i="Copy"></i> 复制引用</button></div><span id="linkStatus" role="status"></span><p id="sourceHint"></p><div id="upstreamLinks"></div></section></div></div>
 </div></article>
 <nav id="ledge" aria-label="技能手册架"><div id="rack"></div></nav>
 <footer id="dock"><nav id="cats" aria-label="馆藏分类"></nav><div class="tools"><button id="search" title="搜索馆藏" aria-label="搜索馆藏"><i data-i="Search"></i></button></div></footer></main>
@@ -433,13 +434,14 @@ function openFragment(){
  if(d){setCat(d.cat,d.key,true);pull(idx)}else if(opened)returnRecord();
 }
 function accessFor(d){
- const link=$('#permalink');link.href=publicWall+skillHash(d);$('#linkStatus').textContent='';
+ const link=$('#permalink');link.href=d.upstream?'https://github.com/'+d.upstream[0]:publicWall+skillHash(d);
+ link.title=d.upstream?'打开上游仓库 '+d.upstream[0]:'打开此技能的公开说明页';$('#linkStatus').textContent='';
  const family=d.locations.find(l=>l.family)?.family;
  const names={'sites':'Sites','product-design':'Product Design','presentations':'Presentations','work-pets':'Pets','visualize':'Visualize'};
- $('#sourceHint').textContent=d.upstream?'上游：'+d.upstream[0]+'。可下载完整仓库，版本可能与本地不同。':family?'随 '+(names[family]||family)+' 插件提供；请在已启用该插件的环境中使用。':'未核实到公开下载地址。可通过本页的引用链接分享技能说明。';
+ $('#sourceHint').textContent=d.upstream?'上游：'+d.upstream[0]+'。仓库版本可能与本地不同。':family?'随 '+(names[family]||family)+' 插件提供。打开链接将进入本技能的公开说明页。':'未核实到公开下载地址，打开链接将进入本技能的公开说明页。';
  const box=$('#upstreamLinks');box.replaceChildren();
  if(d.upstream){const [repo,branch]=d.upstream,root='https://github.com/'+repo;
-  for(const [label,href,icon] of [['访问上游仓库',root,'ArrowUpRight'],['下载仓库 ZIP',root+'/archive/refs/heads/'+branch+'.zip','Download']]){
+  for(const [label,href,icon] of [['技能说明页',publicWall+skillHash(d),'ArrowUpRight'],['下载仓库 ZIP',root+'/archive/refs/heads/'+branch+'.zip','Download']]){
    const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.innerHTML=ic(icon);a.append(document.createTextNode(label));box.append(a);
   }
  }
@@ -485,7 +487,12 @@ async function copyValue(value,status,host){
 }
 $('#copyName').onclick=()=>copyValue(selected().name,$('.copymsg'),rec);
 $('#copyExample').onclick=()=>copyValue(selected().example,$('#exampleStatus'),rec);
-$('#copyLink').onclick=()=>copyValue($('#permalink').href,$('#linkStatus'),rec);
+function referenceFor(d){
+ const title=d.title.replace(/[\\[\]]/g,'\\$&');
+ const source=d.upstream?'https://github.com/'+d.upstream[0]:[...new Set(d.locations.map(l=>[l.src,l.family].filter(Boolean).join(' · ')))].join('；')+'（暂无已核实的公开下载地址）';
+ return '['+title+']('+publicWall+skillHash(d)+')\n\n技能名：'+d.name+'\n简介：'+d.summary+'\n来源：'+source;
+}
+$('#copyLink').onclick=()=>copyValue(referenceFor(selected()),$('#linkStatus'),rec);
 $('#jumpAccess').onclick=()=>{const h=$('#accessTitle'),area=$('.reading');h.focus({preventScroll:true});area.scrollTo({top:area.scrollTop+h.getBoundingClientRect().top-area.getBoundingClientRect().top-16,behavior:rm.matches?'instant':'smooth'})};
 function detail(children=false){
  const d=selected(),hasChildren=d.children.length>0;
